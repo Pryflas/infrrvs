@@ -11,7 +11,6 @@ class NoteCreate(BaseModel):
 
 
 def get_connection():
-    """Создаёт подключение к PostgreSQL по переменным окружения."""
     return psycopg2.connect(
         host=os.getenv("DB_HOST", "db"),
         port=os.getenv("DB_PORT", "5432"),
@@ -22,7 +21,6 @@ def get_connection():
 
 
 def run_query(sql, params=None, fetch=None):
-    """Выполняет SQL-запрос, фиксирует транзакцию и закрывает соединение."""
     conn = get_connection()
     try:
         with conn, conn.cursor() as cur:
@@ -37,7 +35,6 @@ def run_query(sql, params=None, fetch=None):
 
 
 def init_db(retries=5, delay=2):
-    """Создаёт таблицу заметок при старте (с повторами, если БД ещё запускается)."""
     for attempt in range(1, retries + 1):
         try:
             run_query(
